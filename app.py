@@ -13,8 +13,14 @@ period = st.selectbox(
 )
 
 # PART 2: PYTHON LOGIC
-import yfinance as yf
+import pandas as pd
 
-latest_price = data["Close"].iloc[-1]
+data = {
+    "Stock": ["AAPL", "NVDA", "MSFT", "AMZN"],
+    "Price": [250, 180, 450, 220],
+    "Return": [15, 35, 20, 25]
+}
 
-print(latest_price)
+df = pd.DataFrame(data)
+
+print(df)
