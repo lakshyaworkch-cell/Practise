@@ -15,6 +15,6 @@ period = st.selectbox(
 # PART 2: PYTHON LOGIC
 import yfinance as yf
 
-data = yf.download["Closing"]
+latest_price = data["Close"].iloc[-1]
 
-print(data)
+print(latest_price)
