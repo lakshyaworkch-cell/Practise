@@ -1,23 +1,34 @@
 import yfinance as yf
 import numpy as np
+import pandas as pd
 
-# Download Amazon's stock data
-data = yf.download("AMZN", period="1y", auto_adjust=True, progress=False)
+tickers = ["AMZN", "AAPL", "NVDA"]
 
-# Closing prices as a simple Series
-closing_prices = data["Close"].squeeze()
+# Download all three stocks at once
+data = yf.download(tickers, period="1y", auto_adjust=True, progress=False)
 
-# Daily log returns: ln(today's price / yesterday's price)
+# Closing prices: one column per stock
+closing_prices = data["Close"][tickers]
+
+# Daily log returns for each stock
 log_returns = np.log(closing_prices / closing_prices.shift(1)).dropna()
 
-# Summary numbers
-mean_daily = log_returns.mean()
-total_log_return = log_returns.sum()
+# Covariance matrix of daily log returns
+cov_matrix = log_returns.cov()
 
-print("AMZN Log Returns (1 year)")
-print("-" * 28)
-print("Mean daily log return:", round(float(mean_daily) * 100, 4), "%")
-print("Total log return:     ", round(float(total_log_return) * 100, 2), "%")
+# Annualized covariance matrix (about 252 trading days)
+annual_cov = cov_matrix * 252
+
+# Correlation matrix (covariance scaled to be between -1 and 1)
+corr_matrix = log_returns.corr()
+
+pd.set_option("display.float_format", lambda x: f"{x:.6f}")
+
+print("Daily Covariance Matrix")
+print(cov_matrix)
 print()
-print("Last 5 daily log returns:")
-print(log_returns.tail().round(5))
+print("Annualized Covariance Matrix")
+print(annual_cov)
+print()
+print("Correlation Matrix")
+print(corr_matrix.round(3))
