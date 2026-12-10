@@ -1,17 +1,23 @@
 import yfinance as yf
+import numpy as np
 
-tickers = ["AMZN", "NVDA", "AAPL"]
+# Download Amazon's stock data
+data = yf.download("AMZN", period="1y", auto_adjust=True, progress=False)
 
-# Download all three stocks at once
-data = yf.download(tickers, period="1y", auto_adjust=True, progress=False)
+# Closing prices as a simple Series
+closing_prices = data["Close"].squeeze()
 
-# Closing prices: one column per stock
-closing_prices = data["Close"]
+# Daily log returns: ln(today's price / yesterday's price)
+log_returns = np.log(closing_prices / closing_prices.shift(1)).dropna()
 
-# Mean closing price for each stock
-mean_prices = closing_prices.mean()
+# Summary numbers
+mean_daily = log_returns.mean()
+total_log_return = log_returns.sum()
 
-print("Mean Closing Price (1 year)")
+print("AMZN Log Returns (1 year)")
 print("-" * 28)
-for ticker in tickers:
-    print(f"{ticker}: ${mean_prices[ticker]:.2f}")
+print("Mean daily log return:", round(float(mean_daily) * 100, 4), "%")
+print("Total log return:     ", round(float(total_log_return) * 100, 2), "%")
+print()
+print("Last 5 daily log returns:")
+print(log_returns.tail().round(5))
