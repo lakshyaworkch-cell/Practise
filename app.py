@@ -1,54 +1,52 @@
 import io
 import contextlib
 import traceback
+from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import streamlit as st
-from streamlit_ace import st_ace
 
 st.set_page_config(page_title="Python Practice", page_icon="🐍", layout="wide")
 
-st.title("🐍 Python Practice Editor")
-st.caption("Write basic Python in the black editor, press Run, and see the output below.")
+SCRIPTS_DIR = Path(__file__).parent / "scripts"
 
-DEFAULT_CODE = '''# Write your Python code here
-name = "World"
-print("Hello,", name)
+st.title("🐍 Python Practice")
+st.caption("Your code lives in the GitHub `scripts/` folder. Pick a file to see its code and output.")
 
-for i in range(1, 6):
-    print(i, "x 2 =", i * 2)
-'''
+files = sorted(SCRIPTS_DIR.glob("*.py"))
 
-# Black code editor
-code = st_ace(
-    value=DEFAULT_CODE,
-    language="python",
-    theme="monokai",          # dark / black theme
-    keybinding="vscode",
-    font_size=16,
-    tab_size=4,
-    height=350,
-    show_gutter=True,
-    wrap=True,
-    auto_update=False,        # code is sent when you press Ctrl+Enter / Apply
-    key="editor",
+if not files:
+    st.warning("No scripts found. Add .py files to the `scripts/` folder in your GitHub repo.")
+    st.stop()
+
+choice = st.sidebar.radio(
+    "Choose a script",
+    files,
+    format_func=lambda p: p.stem.replace("_", " "),
 )
 
-run = st.button("▶ Run", type="primary")
+code = choice.read_text(encoding="utf-8")
 
-st.subheader("Output")
+st.subheader(f"📄 {choice.name}")
+st.code(code, language="python", line_numbers=True)
 
-if run:
+if st.button("▶ Run", type="primary"):
+    st.subheader("Output")
     buffer = io.StringIO()
     try:
         with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
-            exec(code, {"__name__": "__main__"})
+            exec(compile(code, choice.name, "exec"), {"__name__": "__main__"})
         output = buffer.getvalue()
         if output.strip():
             st.code(output, language="text")
-        else:
+        elif not plt.get_fignums():
             st.info("Code ran successfully, but nothing was printed.")
+        # Show any matplotlib charts the script created
+        for num in plt.get_fignums():
+            st.pyplot(plt.figure(num))
+        plt.close("all")
     except Exception:
         st.error("Error in your code:")
-        st.code(traceback.format_exc(), language="text")
-else:
-    st.write("Press **Run** to see the output.")
+        st.code(buffer.getvalue() + traceback.format_exc(), language="text")
