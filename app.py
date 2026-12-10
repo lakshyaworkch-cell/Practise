@@ -15,6 +15,6 @@ period = st.selectbox(
 # PART 2: PYTHON LOGIC
 import yfinance as yf
 
-data = yf.download("AAPL", period="5y")
+data = yf.download["Closing"]
 
 print(data)
