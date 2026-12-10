@@ -1,15 +1,23 @@
+
 import yfinance as yf
 import pandas as pd
+import numpy as np
 
-# Download Apple's stock data
-data = yf.download("AAPL", period="5y", auto_adjust=True, progress=False)
+# Download Apple's historical stock data
+data = yf.download("AAPL", period="1y", auto_adjust=True)
 
-# Extract daily closing prices for AAPL
-closing_prices = data["Close"]["AAPL"]
+# Extract closing prices
+closing_prices = data["Close"]
 
-# Calculate the mean
-mean_price = closing_prices.mean()
+# Calculate daily percentage returns
+daily_returns = closing_prices.pct_change().dropna()
 
-# Display the result
-print("AAPL Mean Closing Price:")
-print(round(float(mean_price), 2))
+# Calculate daily volatility
+daily_volatility = daily_returns.std()
+
+# Annualise volatility
+annual_volatility = daily_volatility * np.sqrt(252)
+
+# Display results
+print("AAPL Daily Volatility:", round(float(daily_volatility) * 100, 2), "%")
+print("AAPL Annualised Volatility:", round(float(annual_volatility) * 100, 2), "%")
