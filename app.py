@@ -1,24 +1,10 @@
-
 import streamlit as st
-import yfinance as yf
-import pandas as pd
 
-st.title("Investment Analysis Dashboard")
+st.title("My First Application")
 
-ticker = st.text_input("Enter stock ticker", "AAPL")
+st.write("Welcome to my Python learning journey!")
 
-if st.button("Analyse Stock"):
+name = st.text_input("What is your name?")
 
-    stock = yf.Ticker(ticker)
-    data = stock.history(period="5y")
-
-    st.subheader(f"{ticker} Analysis")
-
-    st.line_chart(data["Close"])
-
-    returns = data["Close"].pct_change()
-
-    st.metric(
-        "Annualised Volatility",
-        f"{returns.std() * (252 ** 0.5):.2%}"
-    )
+if st.button("Submit"):
+    st.success(f"Hello {name}!")
