@@ -13,15 +13,8 @@ period = st.selectbox(
 )
 
 # PART 2: PYTHON LOGIC
-if st.button("Extract Data"):
+import yfinance as yf
 
-    data = yf.download(ticker, period=period)
+data = yf.download("AAPL", period="5y")
 
-    if data.empty:
-        st.error("No data found")
-
-    else:
-        closing_prices = data["Close"]
-
-        st.dataframe(closing_prices.tail(10))
-        st.line_chart(closing_prices)
+print(data)
