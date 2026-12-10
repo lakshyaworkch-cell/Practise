@@ -1,12 +1,11 @@
-
 import yfinance as yf
 import pandas as pd
 
 # Download Apple's stock data
-data = yf.download("AAPL", period="1y", auto_adjust=True)
+data = yf.download("AAPL", period="1y", auto_adjust=True, progress=False)
 
-# Extract daily closing prices
-closing_prices = data["Close"]
+# Extract daily closing prices for AAPL
+closing_prices = data["Close"]["AAPL"]
 
 # Calculate the mean
 mean_price = closing_prices.mean()
