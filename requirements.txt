@@ -1,5 +1,6 @@
 streamlit
 streamlit-ace
+pandas
+numpy
 yfinance
-panda
-numbpy
+matplotlib
