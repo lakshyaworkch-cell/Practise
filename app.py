@@ -1,16 +1,16 @@
 import streamlit as st
+import yfinance as yf
+import pandas as pd
 
-st.title("My First Calculator")
+st.title("US Stock Price Extractor")
 
-num1 = st.number_input("Enter first number")
+ticker = st.text_input("Enter stock ticker", "AAPL")
 
-num2 = st.number_input("Enter second number")
-
-operation = st.selectbox(
-    "Select operation",
-    ["Addition", "Subtraction", "Multiplication", "Division"]
+period = st.selectbox(
+    "Select historical period",
+    ["1y", "2y", "5y", "10y"]
 )
 
-if st.button("Calculate"):
+if st.button("Extract Data"):
 
-    # WRITE YOUR PYTHON LOGIC BELOW THIS LINE
+    # YOUR TASK STARTS HERE
