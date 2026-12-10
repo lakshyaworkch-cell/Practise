@@ -1,10 +1,16 @@
 import streamlit as st
 
-st.title("My First Application")
+st.title("My First Calculator")
 
-st.write("Welcome to my Python learning journey!")
+num1 = st.number_input("Enter first number")
 
-name = st.text_input("What is your name?")
+num2 = st.number_input("Enter second number")
 
-if st.button("Submit"):
-    st.success(f"Hello {name}!")
+operation = st.selectbox(
+    "Select operation",
+    ["Addition", "Subtraction", "Multiplication", "Division"]
+)
+
+if st.button("Calculate"):
+
+    # WRITE YOUR PYTHON LOGIC BELOW THIS LINE
