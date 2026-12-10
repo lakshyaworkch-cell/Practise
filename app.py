@@ -1,26 +1,13 @@
-# PART 1: UI CODE
-import streamlit as st
 import yfinance as yf
 import pandas as pd
 
-st.title("US Stock Price Extractor")
+# Download 5 years of AAPL stock data
+data = yf.download("AAPL", period="5y", auto_adjust=True)
 
-ticker = st.text_input("Enter stock ticker", "AAPL")
+# Extract closing prices
+closing_prices = data["Close"]
 
-period = st.selectbox(
-    "Select historical period",
-    ["1y", "2y", "5y", "10y"]
-)
+# Calculate the mean closing price
+mean_price = closing_prices.mean()
 
-# PART 2: PYTHON LOGIC
-import pandas as pd
-
-data = {
-    "Stock": ["AAPL", "NVDA", "MSFT", "AMZN"],
-    "Price": [250, 180, 450, 220],
-    "Return": [15, 35, 20, 25]
-}
-
-df = pd.DataFrame(data)
-
-print(df)
+print("Mean AAPL closing price:", mean_price)
