@@ -6,3 +6,4 @@ ticker = ["NVDA"]
 
 data = yf.download( ticker, period = "5Y")
 
+print(data)
