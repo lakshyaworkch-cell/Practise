@@ -8,4 +8,4 @@ data = yf.download( ticker, period = "5Y")
 
 mean_nvda = data.mean()
 
-print(data)
+print(mean_nvda)
