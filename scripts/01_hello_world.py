@@ -1,9 +1,6 @@
 import yfinance as yf
 import numpy as np
 
-import yfinance as yf
-import numpy as np
-
 tickers = ["AMZN", "NVDA", "AAPL"]
 
 # Download all three stocks at once
