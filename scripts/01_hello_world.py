@@ -1,5 +1,8 @@
 import numpy as np
+import panda as pd
+import yfinance as yf
 
-numbers = np.array([1, 2, 3, 4, 4, 5])
-mean = numbers.mean()
-print(mean)
+ticker = ["NVDA"]
+
+data = yf.download( ticker, period = "5Y")
+
