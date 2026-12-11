@@ -5,7 +5,8 @@ import yfinance as yf
 ticker = "NVDA"
 data = yf.download(ticker, period="5y")
 
-# Get the average closing price as a single clean number
-mean_close = data["Close"].mean()
+# Extract the single number using .item()
+mean_close = data["Close"].mean().item()
 
 print(f"5-Year Average Close: ${mean_close:.2f}")
+
