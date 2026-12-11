@@ -1,6 +1,5 @@
-import numbpy as np
-import pandas as pd
+import numpy as np
 
-numbers = (1,2,3,4,4,5,)
+numbers = np.array([1, 2, 3, 4, 4, 5])
 mean = numbers.mean()
-print mean
+print(mean)
