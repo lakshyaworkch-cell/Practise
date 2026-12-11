@@ -23,8 +23,4 @@ print("Volatility (1 year) using NumPy")
 print("-" * 40)
 print(f"{'Stock':<8}{'Daily':>10}{'Annualized':>14}")
 for ticker, d, a in zip(tickers, daily_vol, annual_vol):
-    print(f"{ticker:<8}{d * 100:>9.2f}%{a * 100:>13.2f}%")2f}")
-
-# Mean across all three stocks combined
-print()
-print(f"Overall mean of all three: ${np.mean(prices):.2f}")
+    print(f"{ticker:<8}{d * 100:>9.2f}%{a * 100:>13.2f}%")
