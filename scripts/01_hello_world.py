@@ -7,5 +7,6 @@ data = {
 }
 
 df = pd.DataFrame(data)
-mean = df.mean(data)
+mean = (df.pct_change().mean() * 100).round(2)
 print(mean)
+
