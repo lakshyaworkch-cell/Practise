@@ -1,13 +1,15 @@
 import pandas as pd
-import yfinance as yf
 
-# 1. Download 10 years of Apple stock data
-ticker = "AAPL"
+data = {
+    "AAPL": [100, 105, 110, 108, 115, 120],
+    "NVDA": [100, 110, 125, 120, 140, 155],
+    "META": [100, 103, 107, 112, 110, 118],
+}
 
-data = yf.download(ticker, period="10y", interval="1d", auto_adjust=True)
+df = pd.DataFrame(data)
 
-# 2. Extract the Close column and calculate the scalar mean
-price = data["Close"].squeeze()
-mean = price.mean()
+# Calculate percentage returns, drop Day 0 (NaN), convert to %, and round
+daily_pct_returns = (df.pct_change().dropna() * 100).round(2)
 
-print(f"10-Year Average Closing Price for {ticker}: ${mean:.2f}")
+print(daily_pct_returns)
+
