@@ -9,7 +9,7 @@ data = {
 df = pd.DataFrame(data)
 
 # Calculate percentage returns, drop Day 0 (NaN), convert to %, and round
-daily_average_returns = (df.pct_change().dropna() / 5).round(2)
+daily_average_returns = (df.mean().dropna() * 100).round(2)
 
 print(daily_pct_returns)
 
