@@ -10,7 +10,7 @@ data = {
 df = pd.DataFrame(data)
 
 # Transform (.pct_change) -> Summarize (.std)
-daily_std = (df.pct_change().std().idmax()
+daily_std = df.pct_change().std().idmax()
 
 print(daily_std)
 
