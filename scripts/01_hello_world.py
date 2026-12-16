@@ -9,9 +9,10 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Average (mean) daily return for each stock
-mean_stock = df.pct_change().mean().std.()
+# Transform (.pct_change) -> Summarize (.std)
+daily_std = (df.pct_change().std() * 100).round(2)
 
-print(mean_stock)
+print(daily_std)
+
 
 
