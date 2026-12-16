@@ -6,10 +6,12 @@ data = {
     "META": [100, 103, 107, 112, 110, 118],
 }
 
+
 df = pd.DataFrame(data)
 
-# Transform (.pct_change) -> Summarize (.mean) -> Pick winner (.idxmax)
-mean_stock = df.pct.change().mean()
+# Average (mean) daily return for each stock
+mean_stock = df.pct_change().mean()
+
+print(mean_stock)
 
 
-print(mean_stock)  # Output: NVDA
