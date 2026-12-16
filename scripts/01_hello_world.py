@@ -1,9 +1,7 @@
+import numpy as np
 import pandas as pd
-import numbpy as np
 import yfinance as yf
 
-list = [ 1 , 2 , 3 , 4 , 5]
-
-add = list.add()
-
-primt (add)
+my_list = [1, 2, 3, 4, 5]
+my_list.append(6)  # Use .append() with an item inside the parentheses
+print(my_list)
