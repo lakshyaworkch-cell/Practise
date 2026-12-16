@@ -7,13 +7,5 @@ data = {
 }
 
 df = pd.DataFrame(data)
-daily_returns = df.pct_change().dropna()
-
-# 1. Arithmetic Mean (simple average of daily returns)
-daily_average_returns = (daily_returns.mean() * 100).round(2)
-
-# 2. Geometric Mean (compounded daily growth rate / CAGR-equivalent)
-daily_geom_returns = (((1 + daily_returns).prod() ** (1 / len(daily_returns)) - 1) * 100).round(2)
-
-print("Arithmetic Average Daily Return (%):\n", daily_average_returns)
-print("\nGeometric Average Daily Return (%):\n", daily_geom_returns)
+mean = df.mean(data)
+print(mean)
