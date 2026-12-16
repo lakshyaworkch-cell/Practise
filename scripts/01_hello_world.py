@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 data = {
@@ -7,6 +8,8 @@ data = {
 }
 
 df = pd.DataFrame(data)
-mean = (df.pct_change().mean() * 100).round(2)
-print(mean)
 
+# Transform (.pct_change) -> Summarize (.std) -> Annualize (* sqrt(252))
+annualized_vol = (df.pct_change().std() * np.sqrt(252) * 100).round(2)
+
+print(annualized_vol)
