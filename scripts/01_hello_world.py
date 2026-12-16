@@ -10,6 +10,6 @@ data = {
 df = pd.DataFrame(data)
 
 # Transform (.pct_change) -> Summarize (.std) -> Annualize (* sqrt(252))
-annualized_vol = (df.pct_change().std() * np.sqrt(252) * 100).round(2)
+annualized_vol = (df.pct_change().mean().idmax())
 
 print(annualized_vol)
