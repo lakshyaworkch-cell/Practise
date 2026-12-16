@@ -3,7 +3,7 @@ import pandas as pd
 import yfinance as yf
 
 # 1. Define ticker and download 10 years of closing prices
-ticker = "AAPL"
+ticker = "AAPL, NVDA"
 prices = yf.download(ticker, period="10y", auto_adjust=True)["Close"]
 
 # 2. Calculate daily log returns: ln(P_t) - ln(P_{t-1})
