@@ -9,6 +9,7 @@ data = {
 df = pd.DataFrame(data)
 
 # Transform (.pct_change) -> Summarize (.mean) -> Pick winner (.idxmax)
-best_stock = df.pct_change().mean().idxmax()
+mean_stock = df.pct.change().mean()
 
-print(best_stock)  # Output: NVDA
+
+print(mean_stock)  # Output: NVDA
