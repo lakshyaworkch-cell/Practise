@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 
 data = {
@@ -9,7 +8,7 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Transform (.pct_change) -> Summarize (.std) -> Annualize (* sqrt(252))
-annualized_vol = (df.pct_change().mean().idmax())
+# Transform (.pct_change) -> Summarize (.mean) -> Pick winner (.idxmax)
+best_stock = df.pct_change().mean().idxmax()
 
-print(annualized_vol)
+print(best_stock)  # Output: NVDA
