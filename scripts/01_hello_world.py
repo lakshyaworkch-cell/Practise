@@ -10,7 +10,7 @@ data = {
 df = pd.DataFrame(data)
 
 # Average (mean) daily return for each stock
-mean_stock = df.pct_change().mean()
+mean_stock = df.pct_change().mean().std.()
 
 print(mean_stock)
 
