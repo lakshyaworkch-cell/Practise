@@ -1,7 +1,7 @@
 import numpy as np
 import yfinance as yf
 
-data = yf.download("AAPL", period="1y")
+data = yf.download("AAPL", period="10y")
 
 # Calculate daily percentage returns
 daily_returns = data["Close"].pct_change().dropna()
