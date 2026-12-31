@@ -1,7 +1,10 @@
 import yfinance as yf
-import numbpay as nb
+import numpy as np
 
-ticker = yf.download(ticker = "AAPL", period = "10y")
-mean = nb.mean(ticker)
+# Download 10 years of data
+data = yf.download("AAPL", period="10y", multi_level_index=False)
 
-print(mean)
+# Calculate the mean of the Closing price
+mean_close = np.mean(data["Close"])
+
+print(mean_close)
